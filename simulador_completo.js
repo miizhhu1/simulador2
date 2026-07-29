@@ -38,3 +38,58 @@ function guardarTasa() {
       "La tasa debe estar entre 10% y 20%";
   }
 }
+
+function guardarCliente() {
+
+  // 1. Obtener datos del formulario, Convertir valores numéricos
+  // Ya se convirtieron con recuperarFloat()
+  let cedula = recuperaraTexto("txtCedula");
+  let nombre = recuperaraTexto("txtNombre");
+  let apellido = recuperaraTexto("txtApellido");
+  let ingresos = recuperarFloat("txtIngresos");
+  let egresos = recuperarFloat("txtEgresos");
+
+
+  // 3. Crear objeto cliente
+  let cliente = {};
+
+  cliente.cedula = cedula;
+  cliente.nombre = nombre;
+  cliente.apellido = apellido;
+  cliente.ingresos = ingresos;
+  cliente.egresos = egresos;
+
+  // 4. Agregarlo al arreglo
+  clientes.push(cliente);
+
+  pintarClientes();
+
+}
+
+function pintarClientes() {
+
+  let cuerpoTabla = document.getElementById("tablaClientes");
+
+  let contenido = "";
+
+  for (let i = 0; i < clientes.length; i++) {
+
+    let cliente = clientes[i];
+
+    contenido += "<tr>";
+
+    contenido += "<td>" + cliente.cedula + "</td>";
+    contenido += "<td>" + cliente.nombre + "</td>";
+    contenido += "<td>" + cliente.apellido + "</td>";
+    contenido += "<td>" + cliente.ingresos + "</td>";
+    contenido += "<td>" + cliente.egresos + "</td>";
+
+    contenido += "<td>";
+    contenido += "<button onclick='actualizarCliente(" + i + ")'>Actualizar</button>";
+    contenido += "</td>";
+
+    contenido += "</tr>";
+  }
+
+  cuerpoTabla.innerHTML = contenido;
+}
